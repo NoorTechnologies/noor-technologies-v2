@@ -274,7 +274,7 @@ export function HomePage() {
   }, []);
 
   return (
-    <main ref={pageRef} className="noor-home">
+    <main id="top" ref={pageRef} className="noor-home">
       <CinematicHero />
       <IntegrationSection />
       <AboutSection />
