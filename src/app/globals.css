@@ -593,3 +593,194 @@ body {
   .noor-nav__cta .noor-nav__cta-kicker { font-size: 7px; }
   .noor-nav__cta .noor-nav__cta-title { font-size: 13px; }
 }
+
+
+/* NOOR — Floating Pill 2.0: editorial glass navigation */
+.noor-nav-shell {
+  top: max(22px, env(safe-area-inset-top));
+  width: min(1120px, calc(100% - 64px));
+  transition: width 420ms cubic-bezier(.2,.75,.25,1), top 420ms cubic-bezier(.2,.75,.25,1);
+}
+.noor-nav {
+  min-height: 78px;
+  gap: clamp(20px, 3vw, 42px);
+  padding: 10px 12px 10px 25px;
+  border: 1px solid rgba(255,255,255,.82);
+  background:
+    linear-gradient(115deg, rgba(255,255,255,.91), rgba(249,251,249,.78) 52%, rgba(255,255,255,.88));
+  box-shadow:
+    0 18px 54px rgba(16,24,32,.085),
+    0 3px 12px rgba(16,24,32,.035),
+    inset 0 1px 0 rgba(255,255,255,.98),
+    inset 0 -1px 0 rgba(16,24,32,.025);
+  -webkit-backdrop-filter: blur(30px) saturate(175%);
+  backdrop-filter: blur(30px) saturate(175%);
+  transition: min-height 420ms cubic-bezier(.2,.75,.25,1), padding 420ms cubic-bezier(.2,.75,.25,1), box-shadow 300ms ease, background 300ms ease;
+}
+.noor-nav::before {
+  position: absolute;
+  inset: 1px;
+  z-index: -1;
+  border-radius: inherit;
+  background: linear-gradient(105deg, rgba(0,183,165,.045), transparent 34%, rgba(255,112,67,.035));
+  content: "";
+  pointer-events: none;
+}
+.noor-nav__brand {
+  width: 118px;
+  flex-basis: 118px;
+  transition: width 420ms cubic-bezier(.2,.75,.25,1), flex-basis 420ms cubic-bezier(.2,.75,.25,1);
+}
+.noor-nav__links {
+  gap: clamp(25px, 3.2vw, 46px);
+}
+.noor-nav__link {
+  color: rgba(16,24,32,.68);
+  font-size: 12px;
+  font-weight: 650;
+  letter-spacing: .005em;
+  transition: color 220ms ease, transform 220ms ease;
+}
+.noor-nav__link:hover {
+  color: #087f75;
+  transform: translateY(-1px);
+}
+.noor-nav__link::after {
+  bottom: 1px;
+  height: 2px;
+  background: linear-gradient(90deg, #00b7a5, #78d9ce);
+}
+.noor-nav__cta {
+  min-width: 158px;
+  min-height: 52px;
+  padding: 6px 7px 6px 17px;
+  border: 1px solid rgba(0,145,132,.16);
+  background: linear-gradient(135deg, #e8faf7, #d5f3ee 62%, #f4fcfa);
+  box-shadow: 0 4px 14px rgba(0,120,108,.08), inset 0 1px 0 rgba(255,255,255,.95);
+}
+.noor-nav__cta:hover {
+  border-color: rgba(0,145,132,.34);
+  background: linear-gradient(135deg, #ddf8f3, #c9eee7);
+}
+.noor-nav__cta .noor-nav__cta-kicker {
+  color: rgba(16,24,32,.48);
+  font-size: 7px;
+  letter-spacing: .17em;
+}
+.noor-nav__cta .noor-nav__cta-title {
+  color: #102b29;
+  font-size: 15px;
+  font-weight: 780;
+  letter-spacing: -.06em;
+}
+.noor-nav__cta-icon {
+  width: 37px;
+  height: 37px;
+  flex-basis: 37px;
+  border-color: rgba(0,145,132,.12);
+  background: linear-gradient(145deg, #0db8a7, #078b80);
+  box-shadow: 0 3px 9px rgba(0,120,108,.18), inset 0 1px 0 rgba(255,255,255,.25);
+  color: white;
+}
+.noor-nav__cta:hover .noor-nav__cta-icon { color: white; }
+
+/* The pill quietly tightens after the page begins moving. */
+.noor-nav-shell.is-scrolled {
+  top: max(12px, env(safe-area-inset-top));
+  width: min(1030px, calc(100% - 80px));
+}
+.noor-nav-shell.is-scrolled .noor-nav {
+  min-height: 66px;
+  padding-block: 7px;
+  box-shadow: 0 13px 40px rgba(16,24,32,.09), 0 2px 8px rgba(16,24,32,.035), inset 0 1px 0 rgba(255,255,255,.96);
+}
+.noor-nav-shell.is-scrolled .noor-nav__brand {
+  width: 106px;
+  flex-basis: 106px;
+}
+.noor-nav-shell.is-scrolled .noor-nav__cta {
+  min-height: 47px;
+}
+.noor-nav__menu-toggle {
+  transition: background 220ms ease, border-color 220ms ease, transform 220ms ease;
+}
+.noor-nav__menu-toggle:hover {
+  border-color: rgba(0,183,165,.24);
+  background: #e8f8f6;
+  transform: rotate(-4deg);
+}
+.noor-nav a:focus-visible,
+.noor-nav button:focus-visible,
+.noor-nav__mobile-menu a:focus-visible {
+  outline: 3px solid rgba(0,183,165,.38);
+  outline-offset: 4px;
+}
+@media (max-width: 900px) and (min-width: 761px) {
+  .noor-nav { gap: 18px; padding-left: 20px; }
+  .noor-nav__brand { width: 104px; flex-basis: 104px; }
+  .noor-nav__links { gap: 20px; }
+  .noor-nav__link { font-size: 11px; }
+  .noor-nav__cta { min-width: 145px; }
+}
+@media (max-width: 760px) {
+  .noor-nav-shell {
+    top: max(13px, env(safe-area-inset-top));
+    width: calc(100% - 28px);
+  }
+  .noor-nav {
+    min-height: 68px;
+    gap: 8px;
+    padding: 8px 9px 8px 17px;
+    border-radius: 23px;
+    background: rgba(255,255,255,.91);
+    box-shadow: 0 12px 36px rgba(16,24,32,.085), inset 0 1px 0 rgba(255,255,255,.98);
+  }
+  .noor-nav__brand { width: 100px; flex-basis: 100px; }
+  .noor-nav__cta {
+    min-width: 137px;
+    min-height: 47px;
+    padding: 5px 6px 5px 12px;
+  }
+  .noor-nav__cta .noor-nav__cta-kicker { font-size: 6px; }
+  .noor-nav__cta .noor-nav__cta-title { font-size: 13px; }
+  .noor-nav__cta-icon { width: 34px; height: 34px; flex-basis: 34px; font-size: 17px; }
+  .noor-nav__menu-toggle {
+    width: 43px;
+    height: 43px;
+    flex-basis: 43px;
+    border-color: rgba(16,24,32,.07);
+    background: #f5f8f6;
+  }
+  .noor-nav-shell.is-scrolled .noor-nav {
+    min-height: 62px;
+    padding-block: 6px;
+    border-radius: 21px;
+  }
+  .noor-nav-shell.is-scrolled .noor-nav__brand {
+    width: 94px;
+    flex-basis: 94px;
+  }
+  .noor-nav-shell.is-scrolled .noor-nav__cta { min-height: 44px; }
+  .noor-nav__mobile-menu {
+    top: calc(100% + 11px);
+    padding: 23px 23px 20px;
+    border: 1px solid rgba(255,255,255,.9);
+    border-radius: 25px;
+    background: rgba(250,252,250,.96);
+    box-shadow: 0 24px 65px rgba(16,24,32,.14), inset 0 1px 0 #fff;
+  }
+  .noor-nav__mobile-link {
+    min-height: 68px;
+    font-size: clamp(23px, 6.2vw, 29px);
+    font-weight: 680;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .noor-nav-shell,
+  .noor-nav,
+  .noor-nav__brand,
+  .noor-nav__link,
+  .noor-nav__menu-toggle {
+    transition: none !important;
+  }
+}
