@@ -31,6 +31,60 @@ function CinematicHero() {
   );
 }
 
+
+const technologies = [
+  { name: "Next.js", icon: "nextdotjs", color: "000000" },
+  { name: "React", icon: "react", color: "149ECA" },
+  { name: "TypeScript", icon: "typescript", color: "3178C6" },
+  { name: "Tailwind CSS", icon: "tailwindcss", color: "06B6D4" },
+  { name: "GSAP", icon: "greensock", color: "88CE02" },
+  { name: "Three.js", icon: "threedotjs", color: "000000" },
+  { name: "Figma", icon: "figma", color: "F24E1E" },
+  { name: "Vercel", icon: "vercel", color: "000000" },
+  { name: "GitHub", icon: "github", color: "24292F" },
+];
+
+function IntegrationSection() {
+  const sectionRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    gsap.registerPlugin(ScrollTrigger);
+    if (!sectionRef.current || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const ctx = gsap.context(() => {
+      gsap.from(".noor-integrations__copy > *", {
+        y: 22, opacity: 0, duration: .75, stagger: .1, ease: "power3.out",
+        scrollTrigger: { trigger: ".noor-integrations", start: "top 78%", once: true },
+      });
+      gsap.from(".noor-integrations__item", {
+        y: 16, opacity: 0, duration: .65, stagger: .07, ease: "power2.out",
+        scrollTrigger: { trigger: ".noor-integrations__grid", start: "top 82%", once: true },
+      });
+    }, sectionRef);
+    return () => ctx.revert();
+  }, []);
+
+  return (
+    <section className="noor-integrations" id="stack" ref={sectionRef} aria-labelledby="noor-integrations-title">
+      <div className="noor-integrations__inner">
+        <div className="noor-integrations__copy">
+          <span className="noor-integrations__eyebrow">OUR TOOLKIT</span>
+          <h2 id="noor-integrations-title">Powered by the tools that move the web forward.</h2>
+          <p>We bring the right technologies together to create fast, thoughtful and future-ready digital experiences.</p>
+          <a className="noor-integrations__cta" href="#contact">Start a project <span>↗</span></a>
+        </div>
+        <div className="noor-integrations__grid" aria-label="Technologies we work with">
+          {technologies.map((technology) => (
+            <div className="noor-integrations__item" key={technology.name}>
+              <img src={`https://cdn.simpleicons.org/${technology.icon}/${technology.color}`} alt="" loading="lazy" />
+              <span>{technology.name}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function AboutSection() {
   const sectionRef = useRef<HTMLElement>(null);
 
@@ -135,6 +189,7 @@ export function HomePage() {
   return (
     <main ref={pageRef} className="noor-home">
       <CinematicHero />
+      <IntegrationSection />
       <AboutSection />
 
       <section className="home-work reveal-on-scroll" id="work" aria-labelledby="work-title">
