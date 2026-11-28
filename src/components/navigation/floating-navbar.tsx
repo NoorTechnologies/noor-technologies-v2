@@ -9,6 +9,7 @@ const links = [
   { label: "Work", href: "#work" },
   { label: "Services", href: "#services" },
   { label: "About", href: "#about" },
+  { label: "Team", href: "#team" },
   { label: "Contact", href: "#contact" },
 ];
 
@@ -172,7 +173,7 @@ export function FloatingNavbar() {
       >
         <div className="noor-nav__mobile-topline">
           <span>EXPLORE NOOR</span>
-          <span>MENU / 01—04</span>
+          <span>MENU / 01—05</span>
         </div>
         <div className="noor-nav__mobile-links">
           {links.map((link, index) => (
