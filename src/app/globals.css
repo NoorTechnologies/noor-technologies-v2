@@ -575,3 +575,21 @@ body {
     transition: none !important;
   }
 }
+
+/* Keep the CTA's editorial type hierarchy above legacy span defaults. */
+.noor-nav__cta .noor-nav__cta-kicker {
+  color: rgba(16, 24, 32, 0.48);
+  font-size: 8px;
+  line-height: 1;
+}
+.noor-nav__cta .noor-nav__cta-title {
+  color: #101820;
+  font-size: 15px;
+  line-height: 1.12;
+}
+.noor-nav__cta:hover .noor-nav__cta-kicker { color: rgba(16, 24, 32, 0.48); }
+.noor-nav__cta:hover .noor-nav__cta-title { color: #101820; }
+@media (max-width: 760px) {
+  .noor-nav__cta .noor-nav__cta-kicker { font-size: 7px; }
+  .noor-nav__cta .noor-nav__cta-title { font-size: 13px; }
+}
