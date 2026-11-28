@@ -1651,3 +1651,170 @@ body {
 @media(prefers-reduced-motion:reduce) {
   .noor-footer__contact,.noor-footer__contact span,.noor-footer__link-list a,.noor-footer__link-group summary span { transition:none; }
 }
+
+/* Team 38 inspired — NOOR people & collaborators */
+.team38 {
+  position:relative;
+  padding:clamp(82px,10vw,132px) 28px clamp(76px,9vw,112px);
+  background:#fff;
+  color:#101820;
+}
+.team38__inner { width:min(100%,1120px); margin:0 auto; }
+.team38__intro { max-width:650px; margin:0 auto clamp(42px,5vw,62px); text-align:center; }
+.team38__eyebrow {
+  display:inline-flex;
+  align-items:center;
+  gap:9px;
+  color:#77827f;
+  font-size:9px;
+  font-weight:800;
+  letter-spacing:.17em;
+}
+.team38__eyebrow::before,.team38__eyebrow::after {
+  width:20px;
+  height:1px;
+  background:#cbd5d1;
+  content:"";
+}
+.team38__intro h2 {
+  margin:18px 0 14px;
+  color:#101820;
+  font-size:clamp(38px,5.2vw,62px);
+  font-weight:680;
+  letter-spacing:-.075em;
+  line-height:.99;
+}
+.team38__intro h2 em { color:#078f83; font-family:Georgia,"Times New Roman",serif; font-weight:400; }
+.team38__intro>p {
+  max-width:470px;
+  margin:0 auto;
+  color:#727e80;
+  font-size:13px;
+  line-height:1.75;
+}
+.team38__grid {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:18px;
+}
+.team38__card {
+  display:flex;
+  min-width:0;
+  flex-direction:column;
+  align-items:center;
+  padding:clamp(25px,3vw,36px) 20px 28px;
+  border:1px solid #e8edeb;
+  border-radius:12px;
+  background:linear-gradient(180deg,#fff 0%,#fcfdfc 100%);
+  text-align:center;
+  transition:border-color .3s ease,box-shadow .3s ease,transform .3s ease;
+}
+.team38__card:hover {
+  transform:translateY(-5px);
+  border-color:#c8e5df;
+  box-shadow:0 18px 45px rgba(16,35,32,.07);
+}
+.team38__avatar {
+  position:relative;
+  display:grid;
+  width:clamp(112px,12vw,148px);
+  aspect-ratio:1;
+  place-items:center;
+  overflow:hidden;
+  border:7px solid #f2f7f5;
+  border-radius:50%;
+  background:radial-gradient(circle at 35% 25%,#e5fbf5 0%,#c8eee6 42%,#e9f0ee 100%);
+  box-shadow:0 8px 24px rgba(18,55,48,.08),inset 0 0 0 1px rgba(7,143,131,.08);
+}
+.team38__avatar span {
+  position:relative;
+  z-index:1;
+  color:#087f75;
+  font-size:clamp(30px,4vw,43px);
+  font-weight:720;
+  letter-spacing:-.09em;
+}
+.team38__avatar i {
+  position:absolute;
+  right:9%;
+  bottom:9%;
+  width:23px;
+  height:23px;
+  border:4px solid #fff;
+  border-radius:50%;
+  background:#00b7a5;
+}
+.team38__card--design .team38__avatar { background:radial-gradient(circle at 35% 25%,#fff0e9,#ffe0d4 48%,#f8efec); }
+.team38__card--design .team38__avatar span { color:#b85d43; }
+.team38__card--design .team38__avatar i { background:#ff8969; }
+.team38__card--engineering .team38__avatar { background:radial-gradient(circle at 35% 25%,#eff0ff,#dedffc 48%,#f0eff8); }
+.team38__card--engineering .team38__avatar span { color:#6257b5; }
+.team38__card--engineering .team38__avatar i { background:#8275df; }
+.team38__profile { width:100%; padding-top:22px; }
+.team38__profile h3 {
+  margin:0;
+  color:#17232a;
+  font-size:17px;
+  font-weight:700;
+  letter-spacing:-.045em;
+}
+.team38__profile p {
+  min-height:34px;
+  margin:7px 0 17px;
+  color:#7a8587;
+  font-size:11px;
+  line-height:1.55;
+}
+.team38__badge {
+  display:inline-flex;
+  min-height:27px;
+  align-items:center;
+  justify-content:center;
+  padding:0 11px;
+  border:1px solid #e3ebe8;
+  border-radius:999px;
+  background:#f8fbfa;
+  color:#4d625d;
+  font-size:9px;
+  font-weight:700;
+  letter-spacing:.02em;
+}
+.team38__note {
+  margin:25px 0 0;
+  color:#98a19f;
+  font-size:10px;
+  line-height:1.6;
+  text-align:center;
+}
+@media(max-width:760px) {
+  .team38 { padding:72px 24px 78px; }
+  .team38__intro { margin-bottom:36px; }
+  .team38__grid { gap:12px; }
+  .team38__card { padding:22px 13px 23px; }
+  .team38__profile h3 { font-size:15px; }
+}
+@media(max-width:560px) {
+  .team38 { padding:64px 20px 68px; }
+  .team38__intro { margin-bottom:30px; }
+  .team38__intro h2 { font-size:42px; }
+  .team38__grid { grid-template-columns:1fr; gap:12px; }
+  .team38__card {
+    display:grid;
+    grid-template-columns:92px minmax(0,1fr);
+    align-items:center;
+    gap:18px;
+    padding:16px;
+    text-align:left;
+  }
+  .team38__avatar { width:88px; border-width:5px; }
+  .team38__avatar span { font-size:29px; }
+  .team38__avatar i { width:18px; height:18px; border-width:3px; }
+  .team38__profile { padding-top:0; }
+  .team38__profile h3 { font-size:16px; }
+  .team38__profile p { min-height:0; margin:5px 0 10px; font-size:10px; }
+  .team38__badge { min-height:24px; font-size:8px; }
+  .team38__note { max-width:310px; margin:20px auto 0; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .team38__card { transition:none; }
+}
