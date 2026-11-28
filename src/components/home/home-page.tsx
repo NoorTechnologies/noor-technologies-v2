@@ -142,7 +142,7 @@ export function HomePage() {
       <section className="home-contact" id="contact">
         <p className="eyebrow">HAVE A GOOD IDEA?</p>
         <h2>Let&apos;s make it<br /><span>happen.</span></h2>
-        <a href="mailto:hello@noortechnologies.in" className="button-primary">Start a conversation <span>↗</span></a>
+        <a href="#work" className="button-primary">Explore our work <span>↗</span></a>
       </section>
     </main>
   );
