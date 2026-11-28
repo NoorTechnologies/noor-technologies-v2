@@ -69,7 +69,6 @@ export function HomePage() {
 
       gsap.fromTo(".work-heading", { y: 28, autoAlpha: 0 }, {
         y: 0, autoAlpha: 1, duration: 0.75, ease: "power3.out",
-        scrollTrigger: undefined,
       });
       gsap.fromTo(".project-card", { y: 36, autoAlpha: 0 }, {
         y: 0, autoAlpha: 1, duration: 0.75, stagger: 0.12, ease: "power3.out",
@@ -94,7 +93,7 @@ export function HomePage() {
             <a href="#services" onClick={closeMenu}>Services</a>
             <a href="#contact" onClick={closeMenu}>Contact</a>
           </nav>
-          <a className="nav-cta" href="mailto:hello@noortechnologies.in">
+          <a className="nav-cta" href="#contact">
             Let&apos;s talk <span aria-hidden="true">↗</span>
           </a>
           <button className="menu-toggle" type="button" aria-label={menuOpen ? "Close menu" : "Open menu"} aria-expanded={menuOpen} onClick={() => setMenuOpen((open) => !open)}>
@@ -115,7 +114,7 @@ export function HomePage() {
             <p className="hero-copy">We design and build thoughtful websites, powerful web apps and digital experiences that move businesses forward.</p>
             <div className="hero-actions">
               <a className="button-primary" href="#work">Explore our work <span aria-hidden="true">↗</span></a>
-              <a className="button-text" href="mailto:hello@noortechnologies.in">Start a project <span aria-hidden="true">↗</span></a>
+              <a className="button-text" href="#contact">Start a project <span aria-hidden="true">↗</span></a>
             </div>
             <p className="hero-note"><span>01 / 04</span> GOOD IDEAS DESERVE GREAT EXECUTION.</p>
           </div>
