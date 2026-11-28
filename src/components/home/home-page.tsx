@@ -156,6 +156,105 @@ function ProjectPreview({ style }: { style: string }) {
   );
 }
 
+function SiteFooter() {
+  const footerRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    gsap.registerPlugin(ScrollTrigger);
+    if (!footerRef.current || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const ctx = gsap.context(() => {
+      gsap.from(".noor-footer__top, .noor-footer__links", {
+        y: 24,
+        opacity: 0,
+        duration: 0.85,
+        stagger: 0.12,
+        ease: "power3.out",
+        scrollTrigger: { trigger: footerRef.current, start: "top 82%", once: true },
+      });
+      gsap.from(".noor-footer__signature", {
+        y: 35,
+        opacity: 0,
+        clipPath: "inset(0 0 100% 0)",
+        duration: 1.15,
+        delay: 0.15,
+        ease: "power3.out",
+        scrollTrigger: { trigger: footerRef.current, start: "top 78%", once: true },
+      });
+      gsap.to(".noor-footer__orb", {
+        y: -12,
+        duration: 3.8,
+        repeat: -1,
+        yoyo: true,
+        ease: "sine.inOut",
+      });
+    }, footerRef);
+    return () => ctx.revert();
+  }, []);
+
+  return (
+    <footer className="noor-footer" id="footer" ref={footerRef}>
+      <div className="noor-footer__inner">
+        <div className="noor-footer__top">
+          <div>
+            <span className="noor-footer__eyebrow">LET&apos;S BUILD SOMETHING MEANINGFUL</span>
+            <h2>Good ideas deserve<br /><em>great execution.</em></h2>
+          </div>
+          <a className="noor-footer__contact" href="#contact">Start a conversation <span>↗</span></a>
+        </div>
+
+        <div className="noor-footer__links">
+          <div className="noor-footer__brand-copy">
+            <img src="/logo.png" alt="NOOR Technologies" width={72} height={72} loading="lazy" />
+            <p>Independent digital studio creating thoughtful websites, web apps and digital experiences.</p>
+            <span className="noor-footer__location">REWA, INDIA · WORKING WORLDWIDE</span>
+          </div>
+
+          <div className="noor-footer__link-group">
+            <details open>
+              <summary>Explore <span>+</span></summary>
+              <div className="noor-footer__link-list">
+                <a href="#work">Selected work</a>
+                <a href="#about">About NOOR</a>
+                <a href="#stack">Technology</a>
+              </div>
+            </details>
+          </div>
+
+          <div className="noor-footer__link-group">
+            <details open>
+              <summary>Get in touch <span>+</span></summary>
+              <div className="noor-footer__link-list">
+                <a href="#contact">Start a project</a>
+                <a href="https://github.com/NoorTechnologies" target="_blank" rel="noreferrer">GitHub <span>↗</span></a>
+                <a href="#top">Back to top ↑</a>
+              </div>
+            </details>
+          </div>
+        </div>
+
+        <div className="noor-footer__signature-panel">
+          <div className="noor-footer__orb" aria-hidden="true" />
+          <span className="noor-footer__signature-label">A SIGNATURE OF THOUGHTFUL DIGITAL CRAFT</span>
+          <img
+            className="noor-footer__signature"
+            src="/noor-technologies-signature.png"
+            alt="NOOR Technologies handwritten signature"
+            width={520}
+            height={293}
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+
+        <div className="noor-footer__bottom">
+          <span>© {new Date().getFullYear()} NOOR Technologies. All rights reserved.</span>
+          <span>DESIGNED WITH INTENTION · BUILT WITH PURPOSE</span>
+        </div>
+      </div>
+    </footer>
+  );
+}
+
 export function HomePage() {
   const pageRef = useRef<HTMLElement>(null);
 
@@ -208,6 +307,7 @@ export function HomePage() {
         <h2>Let&apos;s make it<br /><span>happen.</span></h2>
         <a href="#work" className="button-primary">Explore our work <span>↗</span></a>
       </section>
+      <SiteFooter />
     </main>
   );
 }
