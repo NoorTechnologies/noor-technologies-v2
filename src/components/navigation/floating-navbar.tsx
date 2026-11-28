@@ -14,11 +14,19 @@ const links = [
 
 export function FloatingNavbar() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
   const navRef = useRef<HTMLElement>(null);
   const menuRef = useRef<HTMLDivElement>(null);
   const menuItemsRef = useRef<HTMLAnchorElement[]>([]);
   const ctaRef = useRef<HTMLAnchorElement>(null);
   const ctaArrowRef = useRef<HTMLSpanElement>(null);
+
+  useEffect(() => {
+    const updateScrollState = () => setIsScrolled(window.scrollY > 36);
+    updateScrollState();
+    window.addEventListener("scroll", updateScrollState, { passive: true });
+    return () => window.removeEventListener("scroll", updateScrollState);
+  }, []);
 
   useEffect(() => {
     if (!navRef.current) return;
@@ -110,7 +118,7 @@ export function FloatingNavbar() {
   };
 
   return (
-    <header ref={navRef} className="noor-nav-shell">
+    <header ref={navRef} className={`noor-nav-shell${isScrolled ? " is-scrolled" : ""}`}>
       <nav className="noor-nav" aria-label="Main navigation">
         <Link className="noor-nav__brand" href="/" aria-label="NOOR Technologies home" onClick={closeMenu}>
           <Image src="/logo.png" alt="NOOR Technologies" width={150} height={64} priority />
