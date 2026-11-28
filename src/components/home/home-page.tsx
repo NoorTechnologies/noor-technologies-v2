@@ -135,6 +135,7 @@ export function HomePage() {
   return (
     <main ref={pageRef} className="noor-home">
       <CinematicHero />
+      <AboutSection />
 
       <section className="home-work reveal-on-scroll" id="work" aria-labelledby="work-title">
         <div className="section-heading">
