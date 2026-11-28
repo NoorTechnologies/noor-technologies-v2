@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import Link from "next/link";
 import gsap from "gsap";
+import { FloatingNavbar } from "@/components/navigation/floating-navbar";
 
 const snapshots = [
   { className: "about-photo about-photo--one", src: "https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=700&q=85", alt: "A light-filled creative workspace", label: "THE SPACE / 01" },
@@ -78,7 +79,9 @@ export default function AboutPage() {
   }, []);
 
   return (
-    <main className="about44-page">
+    <>
+      <FloatingNavbar />
+      <main className="about44-page">
       <section className="about44-hero" aria-labelledby="about44-title">
         <div className="about44-topline">
           <span>NOOR TECHNOLOGIES</span>
@@ -149,6 +152,7 @@ export default function AboutPage() {
         </div>
         <Link href="/#contact" className="about44-text-link">Have a project in mind? Let&apos;s talk <span>↗</span></Link>
       </section>
-    </main>
+      </main>
+    </>
   );
 }
