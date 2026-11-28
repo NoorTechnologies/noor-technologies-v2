@@ -113,7 +113,15 @@ function AboutSection() {
           <p className="about20__statement">At NOOR, I bring ideas to life through thoughtful design and purposeful technology — building websites and digital products that help businesses move forward.</p>
           <div className="about20__signature-wrap">
             <span>FOUNDER · NOOR TECHNOLOGIES</span>
-            <p className="about20__signature">Mo Shahbaj</p>
+            <img
+              className="about20__signature-image"
+              src="/noor-technologies-signature.png"
+              alt="NOOR Technologies handwritten logo and founder signature"
+              width={520}
+              height={293}
+              loading="lazy"
+              decoding="async"
+            />
           </div>
         </div>
         <div className="about20__portrait" aria-label="Founder portrait area">
