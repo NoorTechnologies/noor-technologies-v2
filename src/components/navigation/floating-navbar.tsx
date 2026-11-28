@@ -17,6 +17,8 @@ export function FloatingNavbar() {
   const navRef = useRef<HTMLElement>(null);
   const menuRef = useRef<HTMLDivElement>(null);
   const menuItemsRef = useRef<HTMLAnchorElement[]>([]);
+  const ctaRef = useRef<HTMLAnchorElement>(null);
+  const ctaArrowRef = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
     if (!navRef.current) return;
@@ -72,6 +74,41 @@ export function FloatingNavbar() {
 
   const closeMenu = () => setMenuOpen(false);
 
+  const animateCtaIn = () => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    gsap.to(ctaRef.current, {
+      y: -2,
+      scale: 1.025,
+      duration: 0.28,
+      ease: "power3.out",
+      boxShadow: "0 12px 30px rgba(0, 183, 165, 0.18), inset 0 1px 0 rgba(255,255,255,0.95)",
+    });
+    gsap.to(ctaArrowRef.current, {
+      x: 3,
+      y: -3,
+      rotate: 45,
+      duration: 0.32,
+      ease: "back.out(2)",
+    });
+  };
+
+  const resetCta = () => {
+    gsap.to(ctaRef.current, {
+      y: 0,
+      scale: 1,
+      duration: 0.32,
+      ease: "power3.out",
+      boxShadow: "0 5px 18px rgba(16, 24, 32, 0.07), inset 0 1px 0 rgba(255,255,255,0.9)",
+    });
+    gsap.to(ctaArrowRef.current, {
+      x: 0,
+      y: 0,
+      rotate: 0,
+      duration: 0.3,
+      ease: "power2.out",
+    });
+  };
+
   return (
     <header ref={navRef} className="noor-nav-shell">
       <nav className="noor-nav" aria-label="Main navigation">
@@ -87,8 +124,22 @@ export function FloatingNavbar() {
           ))}
         </div>
 
-        <Link className="noor-nav__cta" href="#contact" onClick={closeMenu}>
-          Let&apos;s Talk <span aria-hidden="true">↗</span>
+        <Link
+          ref={ctaRef}
+          className="noor-nav__cta"
+          href="#contact"
+          onClick={closeMenu}
+          onMouseEnter={animateCtaIn}
+          onMouseLeave={resetCta}
+          onFocus={animateCtaIn}
+          onBlur={resetCta}
+          aria-label="Let's talk — start a project"
+        >
+          <span className="noor-nav__cta-copy">
+            <span className="noor-nav__cta-kicker">HAVE A PROJECT?</span>
+            <span className="noor-nav__cta-title">Let&apos;s talk</span>
+          </span>
+          <span ref={ctaArrowRef} className="noor-nav__cta-icon" aria-hidden="true">↗</span>
         </Link>
 
         <button
