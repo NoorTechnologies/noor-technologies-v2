@@ -225,92 +225,76 @@ function SiteFooter() {
     gsap.registerPlugin(ScrollTrigger);
     if (!footerRef.current || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const ctx = gsap.context(() => {
-      gsap.from(".noor-footer__top, .noor-footer__links", {
-        y: 24,
-        opacity: 0,
-        duration: 0.85,
-        stagger: 0.12,
-        ease: "power3.out",
+      gsap.from(".noor-footer19__support, .noor-footer19__nav, .noor-footer19__brand-panel", {
+        y: 22, opacity: 0, duration: .75, stagger: .12, ease: "power3.out",
         scrollTrigger: { trigger: footerRef.current, start: "top 82%", once: true },
       });
-      gsap.from(".noor-footer__signature", {
-        y: 35,
-        opacity: 0,
-        clipPath: "inset(0 0 100% 0)",
-        duration: 1.15,
-        delay: 0.15,
-        ease: "power3.out",
-        scrollTrigger: { trigger: footerRef.current, start: "top 78%", once: true },
-      });
-      gsap.to(".noor-footer__orb", {
-        y: -12,
-        duration: 3.8,
-        repeat: -1,
-        yoyo: true,
-        ease: "sine.inOut",
+      gsap.from(".noor-footer19__signature", {
+        y: 18, opacity: 0, scale: .97, duration: 1, ease: "power3.out",
+        scrollTrigger: { trigger: ".noor-footer19__brand-panel", start: "top 88%", once: true },
       });
     }, footerRef);
     return () => ctx.revert();
   }, []);
 
   return (
-    <footer className="noor-footer" id="footer" ref={footerRef}>
-      <div className="noor-footer__inner">
-        <div className="noor-footer__top">
-          <div>
-            <span className="noor-footer__eyebrow">LET&apos;S BUILD SOMETHING MEANINGFUL</span>
-            <h2>Good ideas deserve<br /><em>great execution.</em></h2>
+    <footer className="noor-footer19" id="footer" ref={footerRef}>
+      <div className="noor-footer19__inner">
+        <div className="noor-footer19__support">
+          <div className="noor-footer19__support-intro">
+            <span className="noor-footer19__eyebrow">HERE WHEN YOU NEED US</span>
+            <h2>Let&apos;s make<br /><em>something matter.</em></h2>
           </div>
-          <a className="noor-footer__contact" href="#contact">Start a conversation <span>↗</span></a>
+          <a className="noor-footer19__support-item" href="#contact">
+            <span className="noor-footer19__support-icon">↗</span>
+            <span><small>HAVE A PROJECT IN MIND?</small><strong>Start a conversation</strong></span>
+            <span className="noor-footer19__arrow">↗</span>
+          </a>
+          <a className="noor-footer19__support-item" href="#top">
+            <span className="noor-footer19__support-icon">⌂</span>
+            <span><small>BASED IN</small><strong>Rewa, India · Working worldwide</strong></span>
+            <span className="noor-footer19__arrow">↗</span>
+          </a>
         </div>
 
-        <div className="noor-footer__links">
-          <div className="noor-footer__brand-copy">
-            <img src="/logo.png" alt="NOOR Technologies" width={72} height={72} loading="lazy" />
-            <p>Independent digital studio creating thoughtful websites, web apps and digital experiences.</p>
-            <span className="noor-footer__location">REWA, INDIA · WORKING WORLDWIDE</span>
+        <div className="noor-footer19__nav">
+          <div className="noor-footer19__nav-brand">
+            <img src="/logo.png" alt="NOOR Technologies" width={78} height={78} loading="lazy" />
+            <p>Thoughtful websites, web applications and digital experiences, built with purpose.</p>
           </div>
-
-          <div className="noor-footer__link-group">
+          <div className="noor-footer19__groups">
             <details open>
               <summary>Explore <span>+</span></summary>
-              <div className="noor-footer__link-list">
-                <a href="#work">Selected work</a>
-                <a href="#about">About NOOR</a>
-                <a href="#stack">Technology</a>
-              </div>
+              <a href="#work">Selected work</a>
+              <a href="#about">About NOOR</a>
+              <a href="#team">Our people</a>
             </details>
-          </div>
-
-          <div className="noor-footer__link-group">
             <details open>
-              <summary>Get in touch <span>+</span></summary>
-              <div className="noor-footer__link-list">
-                <a href="#contact">Start a project</a>
-                <a href="https://github.com/NoorTechnologies" target="_blank" rel="noreferrer">GitHub <span>↗</span></a>
-                <a href="#top">Back to top ↑</a>
-              </div>
+              <summary>What we do <span>+</span></summary>
+              <a href="#services">Websites</a>
+              <a href="#services">Web applications</a>
+              <a href="#services">E-commerce</a>
+            </details>
+            <details open>
+              <summary>Connect <span>+</span></summary>
+              <a href="#contact">Start a project</a>
+              <a href="https://github.com/NoorTechnologies" target="_blank" rel="noreferrer">GitHub ↗</a>
+              <a href="#top">Back to top ↑</a>
             </details>
           </div>
         </div>
 
-        <div className="noor-footer__signature-panel">
-          <div className="noor-footer__orb" aria-hidden="true" />
-          <span className="noor-footer__signature-label">A SIGNATURE OF THOUGHTFUL DIGITAL CRAFT</span>
-          <img
-            className="noor-footer__signature"
-            src="/noor-technologies-signature.png"
-            alt="NOOR Technologies handwritten signature"
-            width={520}
-            height={293}
-            loading="lazy"
-            decoding="async"
-          />
+        <div className="noor-footer19__brand-panel">
+          <div className="noor-footer19__brand-panel-copy">
+            <span className="noor-footer19__eyebrow">INDEPENDENT DIGITAL STUDIO · REWA, INDIA</span>
+            <p>Design with clarity.<br />Build with intention.</p>
+          </div>
+          <img className="noor-footer19__signature" src="/noor-technologies-signature.png" alt="NOOR Technologies original handwritten signature" width={520} height={293} loading="lazy" decoding="async" />
         </div>
 
-        <div className="noor-footer__bottom">
+        <div className="noor-footer19__legal">
           <span>© {new Date().getFullYear()} NOOR Technologies. All rights reserved.</span>
-          <span>DESIGNED WITH INTENTION · BUILT WITH PURPOSE</span>
+          <span>DESIGN · DEVELOPMENT · DIGITAL EXPERIENCES</span>
         </div>
       </div>
     </footer>
