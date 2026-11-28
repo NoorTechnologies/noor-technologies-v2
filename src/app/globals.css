@@ -293,6 +293,7 @@ body {
     #101820;
   color: #fff;
   transform-origin: top;
+  visibility: hidden;
   pointer-events: none;
 }
 
@@ -332,6 +333,7 @@ body {
   background: linear-gradient(90deg, var(--noor-teal) 0 68%, var(--noor-coral) 68% 100%);
   transform: scaleX(0);
   transform-origin: left;
+  visibility: hidden;
   pointer-events: none;
 }
 
