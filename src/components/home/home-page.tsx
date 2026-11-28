@@ -142,6 +142,68 @@ function AboutSection() {
   );
 }
 
+const teamMembers = [
+  { initials: "MS", name: "Mo Shahbaj", role: "Founder & Creative Director", department: "Leadership", tone: "founder" },
+  { initials: "D", name: "Design Collaborators", role: "Visual Design & Experience", department: "Design", tone: "design" },
+  { initials: "E", name: "Engineering Collaborators", role: "Web Development & Technology", department: "Engineering", tone: "engineering" },
+];
+
+function TeamSection() {
+  const sectionRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    gsap.registerPlugin(ScrollTrigger);
+    if (!sectionRef.current || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const ctx = gsap.context(() => {
+      gsap.from(".team38__intro", {
+        y: 24,
+        opacity: 0,
+        duration: .8,
+        ease: "power3.out",
+        scrollTrigger: { trigger: sectionRef.current, start: "top 78%", once: true },
+      });
+      gsap.from(".team38__card", {
+        y: 34,
+        opacity: 0,
+        scale: .98,
+        duration: .8,
+        stagger: .13,
+        ease: "power3.out",
+        scrollTrigger: { trigger: ".team38__grid", start: "top 82%", once: true },
+      });
+    }, sectionRef);
+    return () => ctx.revert();
+  }, []);
+
+  return (
+    <section className="team38" id="team" ref={sectionRef} aria-labelledby="team38-title">
+      <div className="team38__inner">
+        <div className="team38__intro">
+          <span className="team38__eyebrow">THE PEOPLE BEHIND NOOR</span>
+          <h2 id="team38-title">Small by design.<br /><em>Driven by craft.</em></h2>
+          <p>A focused creative direction, supported by a flexible network of specialists who care about the details.</p>
+        </div>
+        <div className="team38__grid">
+          {teamMembers.map((member) => (
+            <article className={`team38__card team38__card--${member.tone}`} key={member.tone}>
+              <div className="team38__avatar" aria-hidden="true">
+                <span>{member.initials}</span>
+                <i />
+              </div>
+              <div className="team38__profile">
+                <h3>{member.name}</h3>
+                <p>{member.role}</p>
+                <span className="team38__badge">{member.department}</span>
+              </div>
+            </article>
+          ))}
+        </div>
+        <p className="team38__note">A core creative lead, with trusted collaborators brought in around each project.</p>
+      </div>
+    </section>
+  );
+}
+
 function ProjectPreview({ style }: { style: string }) {
   return (
     <div className={`project-preview project-preview--${style}`} aria-hidden="true">
@@ -278,6 +340,7 @@ export function HomePage() {
       <CinematicHero />
       <IntegrationSection />
       <AboutSection />
+      <TeamSection />
 
       <section className="home-work reveal-on-scroll" id="work" aria-labelledby="work-title">
         <div className="section-heading">
