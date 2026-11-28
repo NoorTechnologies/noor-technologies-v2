@@ -340,8 +340,6 @@ export function HomePage() {
     <main id="top" ref={pageRef} className="noor-home">
       <CinematicHero />
       <IntegrationSection />
-      <AboutSection />
-      <TeamSection />
 
       <section className="home-work reveal-on-scroll" id="work" aria-labelledby="work-title">
         <div className="section-heading">
@@ -358,7 +356,11 @@ export function HomePage() {
         </div>
       </section>
 
-      <CapabilitiesSection />\n      <AboutSection />\n      <TeamSection />\n\n      <section className="brand-statement reveal-on-scroll">
+      <CapabilitiesSection />
+      <AboutSection />
+      <TeamSection />
+
+      <section className="brand-statement reveal-on-scroll">
         <div className="brand-statement__inner">
           <h2>Design.<br />Develop. <span>Deliver.</span></h2>
           <div className="brand-statement__copy"><p>At NOOR, we combine creativity with cutting-edge technology to build solutions that make an impact.</p><a href="#contact">About NOOR <span>↗</span></a></div>
