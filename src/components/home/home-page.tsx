@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import Link from "next/link";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -81,7 +81,24 @@ function IntegrationSection() {
   );
 }
 
-function AboutSection() {
+
+const capabilities=[
+{id:"web",n:"01",title:"Web experiences",desc:"Fast, responsive websites that make your brand clear and memorable.",detail:"Thoughtful digital foundations, crafted around your audience and business goals.",stack:["Next.js","React","TypeScript"],symbol:"W/",tone:"teal"},
+{id:"apps",n:"02",title:"Web applications",desc:"Useful products, built around real workflows.",detail:"Purpose-built applications with considered interfaces, reliable architecture and room to grow.",stack:["React","TypeScript","APIs"],symbol:"{ }",tone:"orange"},
+{id:"commerce",n:"03",title:"E-commerce",desc:"A smoother path from discovery to checkout.",detail:"Customer-friendly storefronts and shopping journeys that make buying feel effortless.",stack:["Next.js","Payments","Commerce"],symbol:"↗",tone:"violet"},
+{id:"motion",n:"04",title:"Motion & interaction",desc:"Details that make digital feel alive.",detail:"Scroll-led storytelling and tactile micro-interactions that add clarity and character.",stack:["GSAP","ScrollTrigger","Motion"],symbol:"✳",tone:"coral"},
+{id:"three",n:"05",title:"3D experiences",desc:"A more expressive way to tell your story.",detail:"Exploratory 3D visuals and immersive web moments for distinctive brands.",stack:["Three.js","WebGL","3D"],symbol:"◌",tone:"mint"}];
+function CapabilitiesSection(){
+ const [selected,setSelected]=useState("web"); const ref=useRef<HTMLElement>(null);
+ const active=capabilities.find(x=>x.id===selected)??capabilities[0];
+ useEffect(()=>{gsap.registerPlugin(ScrollTrigger);if(!ref.current||window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;const ctx=gsap.context(()=>{gsap.from(".noor-capabilities__intro",{y:24,opacity:0,duration:.8,scrollTrigger:{trigger:ref.current,start:"top 80%",once:true}});gsap.from(".noor-capabilities__feature,.noor-capabilities__tile",{y:20,opacity:0,stagger:.08,duration:.65,scrollTrigger:{trigger:".noor-capabilities__layout",start:"top 82%",once:true}})},ref);return()=>ctx.revert()},[]);
+ return <section className="noor-capabilities" id="services" ref={ref} aria-labelledby="noor-capabilities-title"><div className="noor-capabilities__inner">
+ <header className="noor-capabilities__intro"><div><span className="noor-capabilities__eyebrow"><i/> WHAT WE BUILD</span><h2 id="noor-capabilities-title">The NOOR<br/><em>experience.</em></h2></div><p>Design and technology, brought together to create digital experiences with purpose.</p></header>
+ <div className="noor-capabilities__layout"><article className={`noor-capabilities__feature noor-capabilities__feature--${active.tone}`} aria-live="polite"><div className="noor-capabilities__feature-top"><span>SELECTED CAPABILITY / {active.n}</span><span>NOOR® STUDIO</span></div><div className="noor-capabilities__art" aria-hidden="true"><i/><i/><b>{active.symbol}</b><small>DESIGNED TO MOVE YOU FORWARD</small><em>{active.n}</em></div><div className="noor-capabilities__feature-copy"><span>WHAT WE CREATE</span><h3>{active.title}</h3><p>{active.detail}</p><div className="noor-capabilities__tags">{active.stack.map(x=><span key={x}>{x}</span>)}</div></div></article>
+ <div className="noor-capabilities__tiles" aria-label="Explore capabilities">{capabilities.map(x=><button key={x.id} type="button" aria-pressed={selected===x.id} onClick={()=>setSelected(x.id)} className={`noor-capabilities__tile ${selected===x.id?"is-active":""}`}><small>{x.n}</small><b>{x.symbol}</b><strong>{x.title}</strong><span>{x.desc}</span><i>↗</i></button>)}</div></div>
+ <div className="noor-capabilities__foot"><span>DESIGN WITH CLARITY. BUILD WITH INTENTION.</span><a href="#contact">Have something in mind? <b>Let&apos;s talk ↗</b></a></div></div></section>;
+}
+\nfunction AboutSection() {
   const sectionRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -293,7 +310,7 @@ function SiteFooter() {
         </div>
 
         <div className="noor-footer19__legal">
-          <span>© {new Date().getFullYear()} NOOR Technologies. All rights reserved.</span>
+          <span>© 2026 NOOR Technologies. All rights reserved.</span>
           <span>DESIGN · DEVELOPMENT · DIGITAL EXPERIENCES</span>
         </div>
       </div>
@@ -341,7 +358,7 @@ export function HomePage() {
         </div>
       </section>
 
-      <section className="brand-statement reveal-on-scroll">
+      <CapabilitiesSection />\n      <AboutSection />\n      <TeamSection />\n\n      <section className="brand-statement reveal-on-scroll">
         <div className="brand-statement__inner">
           <h2>Design.<br />Develop. <span>Deliver.</span></h2>
           <div className="brand-statement__copy"><p>At NOOR, we combine creativity with cutting-edge technology to build solutions that make an impact.</p><a href="#contact">About NOOR <span>↗</span></a></div>
