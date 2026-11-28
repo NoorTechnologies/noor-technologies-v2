@@ -46,18 +46,15 @@ const technologies = [
 
 function IntegrationSection() {
   const sectionRef = useRef<HTMLElement>(null);
+  const logoSet = [...technologies, ...technologies];
 
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
     if (!sectionRef.current || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const ctx = gsap.context(() => {
-      gsap.from(".noor-integrations__copy > *", {
-        y: 22, opacity: 0, duration: .75, stagger: .1, ease: "power3.out",
-        scrollTrigger: { trigger: ".noor-integrations", start: "top 78%", once: true },
-      });
-      gsap.from(".noor-integrations__item", {
-        y: 16, opacity: 0, duration: .65, stagger: .07, ease: "power2.out",
-        scrollTrigger: { trigger: ".noor-integrations__grid", start: "top 82%", once: true },
+      gsap.from(".noor-integrations__heading", {
+        y: 20, opacity: 0, duration: .8, ease: "power3.out",
+        scrollTrigger: { trigger: ".noor-integrations", start: "top 80%", once: true },
       });
     }, sectionRef);
     return () => ctx.revert();
@@ -65,16 +62,15 @@ function IntegrationSection() {
 
   return (
     <section className="noor-integrations" id="stack" ref={sectionRef} aria-labelledby="noor-integrations-title">
-      <div className="noor-integrations__inner">
-        <div className="noor-integrations__copy">
-          <span className="noor-integrations__eyebrow">OUR TOOLKIT</span>
-          <h2 id="noor-integrations-title">Powered by the tools that move the web forward.</h2>
-          <p>We bring the right technologies together to create fast, thoughtful and future-ready digital experiences.</p>
-          <a className="noor-integrations__cta" href="#contact">Start a project <span>↗</span></a>
-        </div>
-        <div className="noor-integrations__grid" aria-label="Technologies we work with">
-          {technologies.map((technology) => (
-            <div className="noor-integrations__item" key={technology.name}>
+      <div className="noor-integrations__heading">
+        <span className="noor-integrations__eyebrow">OUR TOOLKIT</span>
+        <h2 id="noor-integrations-title">The tools behind the experience.</h2>
+        <p>Carefully chosen technologies. Thoughtfully connected to turn ambitious ideas into digital products.</p>
+      </div>
+      <div className="noor-integrations__marquee" aria-label="Technologies we work with">
+        <div className="noor-integrations__track">
+          {logoSet.map((technology, index) => (
+            <div className="noor-integrations__item" key={technology.name + index}>
               <img src={`https://cdn.simpleicons.org/${technology.icon}/${technology.color}`} alt="" loading="lazy" />
               <span>{technology.name}</span>
             </div>
@@ -89,66 +85,44 @@ function AboutSection() {
   const sectionRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
-    if (!sectionRef.current) return;
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    gsap.registerPlugin(ScrollTrigger);
+    if (!sectionRef.current || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const ctx = gsap.context(() => {
-      gsap.from(".about-inline__headline-line", {
-        yPercent: 105,
-        opacity: 0,
-        duration: reduced ? 0 : 0.95,
-        stagger: 0.12,
-        ease: "power3.out",
-        scrollTrigger: { trigger: ".about-inline", start: "top 72%", once: true },
+      gsap.from(".about20__copy", {
+        y: 28, opacity: 0, duration: .9, ease: "power3.out",
+        scrollTrigger: { trigger: ".about20", start: "top 72%", once: true },
       });
-      gsap.utils.toArray<HTMLElement>(".about-inline__photo").forEach((photo, index) => {
-        gsap.fromTo(photo,
-          { y: reduced ? 0 : 34, opacity: 0, rotate: index === 1 ? 2 : -2 },
-          { y: 0, opacity: 1, rotate: index === 1 ? -2 : 0, duration: reduced ? 0 : 1, delay: reduced ? 0 : index * .1, ease: "power3.out", scrollTrigger: { trigger: ".about-inline", start: "top 68%", once: true } }
-        );
-        if (!reduced) {
-          gsap.to(photo, { y: index === 1 ? 10 : -8, ease: "none", scrollTrigger: { trigger: ".about-inline", start: "top bottom", end: "bottom top", scrub: 1.4 } });
-        }
+      gsap.from(".about20__portrait", {
+        y: 35, opacity: 0, duration: 1, ease: "power3.out",
+        scrollTrigger: { trigger: ".about20", start: "top 72%", once: true },
       });
-      gsap.from(".about-inline__body > *", {
-        y: 24, opacity: 0, duration: reduced ? 0 : .8, stagger: .12, ease: "power2.out",
-        scrollTrigger: { trigger: ".about-inline__body", start: "top 82%", once: true },
+      gsap.from(".about20__signature", {
+        y: 12, opacity: 0, duration: .7, delay: .25, ease: "power2.out",
+        scrollTrigger: { trigger: ".about20", start: "top 72%", once: true },
       });
     }, sectionRef);
     return () => ctx.revert();
   }, []);
 
   return (
-    <section className="about-inline" id="about" ref={sectionRef} aria-labelledby="about-inline-title">
-      <div className="about-inline__top"><span>01 / WHO WE ARE</span><span>NOOR TECHNOLOGIES · REWA, INDIA</span></div>
-      <div className="about-inline__composition">
-        <div className="about-inline__headline">
-          <div className="about-inline__headline-line"><span>We make</span></div>
-          <div className="about-inline__headline-line about-inline__headline-line--second"><span>digital <em>matter.</em></span></div>
+    <section className="about20" id="about" ref={sectionRef} aria-label="About the founder">
+      <div className="about20__inner">
+        <div className="about20__copy">
+          <div className="about20__byline"><span>Founder</span><strong>Mo Shahbaj</strong></div>
+          <p className="about20__statement">I am a creator, thinker, and builder who believes in crafting digital experiences that feel clear, useful, and genuinely connect with people.</p>
+          <p className="about20__statement">At NOOR, I bring ideas to life through thoughtful design and purposeful technology — building websites and digital products that help businesses move forward.</p>
+          <div className="about20__signature-wrap">
+            <span>FOUNDER · NOOR TECHNOLOGIES</span>
+            <p className="about20__signature">Mo Shahbaj</p>
+          </div>
         </div>
-        <figure className="about-inline__photo about-inline__photo--main">
-          <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1200&q=88" alt="A calm, light-filled creative studio" loading="lazy" />
-          <figcaption>THOUGHTFUL BY DESIGN / 01</figcaption>
-        </figure>
-        <figure className="about-inline__photo about-inline__photo--detail">
-          <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=800&q=85" alt="A carefully considered digital workspace" loading="lazy" />
-          <figcaption>BUILT WITH INTENT / 02</figcaption>
-        </figure>
-        <span className="about-inline__side-note">DESIGN MEETS TECHNOLOGY</span>
-      </div>
-      <div className="about-inline__body">
-        <div className="about-inline__body-label"><span>OUR POINT OF VIEW</span><span>02 — THE APPROACH</span></div>
-        <h2 id="about-inline-title">Technology should feel <em>human.</em></h2>
-        <div className="about-inline__description">
-          <p className="about-inline__lead">We are an independent digital studio turning ambitious ideas into thoughtful digital experiences.</p>
-          <p>We bring design and engineering together to build websites, web applications and digital products that feel clear, useful and memorable. From the first sketch to the final line of code, every detail has a reason to be there.</p>
-          <p>Led by founder Mo Shahbaj, NOOR is built around a simple belief: good technology should help people and businesses move forward.</p>
-          <Link href="#work" className="about-inline__link">Discover what we create <span>↗</span></Link>
+        <div className="about20__portrait" aria-label="Founder portrait area">
+          <div className="about20__portrait-placeholder">
+            <span>NOOR</span>
+            <small>FOUNDER PORTRAIT</small>
+          </div>
+          <span className="about20__portrait-caption">THE PERSON BEHIND THE WORK / REWA, INDIA</span>
         </div>
-      </div>
-      <div className="about-inline__principles">
-        <div><span>01</span><strong>Clarity over complexity.</strong><small>Make every interaction feel effortless.</small></div>
-        <div><span>02</span><strong>Design with purpose.</strong><small>Every decision earns its place.</small></div>
-        <div><span>03</span><strong>Build for what&apos;s next.</strong><small>Flexible technology, lasting value.</small></div>
       </div>
     </section>
   );
