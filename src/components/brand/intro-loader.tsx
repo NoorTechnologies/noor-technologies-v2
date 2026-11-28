@@ -1,7 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useState, type Dispatch, type SetStateAction } from "react";
+import { gsap } from "gsap";
+import { useEffect, useRef, useState, type Dispatch, type SetStateAction } from "react";
 
 type Readiness = {
   logo: boolean;
@@ -22,30 +23,23 @@ const initialReadiness: Readiness = {
 export function IntroLoader() {
   const [readiness, setReadiness] = useState<Readiness>(initialReadiness);
   const [visible, setVisible] = useState(true);
-  const [leaving, setLeaving] = useState(false);
+  const rootRef = useRef<HTMLDivElement>(null);
+  const isReady =
+    readiness.fallback ||
+    (readiness.logo && readiness.fonts && readiness.page && readiness.minimum);
 
   useEffect(() => {
     let active = true;
-
     const markReady = (key: keyof Readiness) => {
-      if (active) {
-        setReadiness((current) => ({ ...current, [key]: true }));
-      }
+      if (active) setReadiness((current) => ({ ...current, [key]: true }));
     };
-
     const handlePageLoad = () => markReady("page");
 
-    if (document.readyState === "complete") {
-      markReady("page");
-    } else {
-      window.addEventListener("load", handlePageLoad, { once: true });
-    }
+    if (document.readyState === "complete") markReady("page");
+    else window.addEventListener("load", handlePageLoad, { once: true });
 
-    if (document.fonts?.ready) {
-      document.fonts.ready.then(() => markReady("fonts"));
-    } else {
-      markReady("fonts");
-    }
+    if (document.fonts?.ready) document.fonts.ready.then(() => markReady("fonts"));
+    else markReady("fonts");
 
     const minimumTimer = window.setTimeout(() => markReady("minimum"), 1250);
     const fallbackTimer = window.setTimeout(() => markReady("fallback"), 4500);
@@ -58,17 +52,63 @@ export function IntroLoader() {
     };
   }, []);
 
-  const isReady =
-    readiness.fallback ||
-    (readiness.logo && readiness.fonts && readiness.page && readiness.minimum);
+  useEffect(() => {
+    const root = rootRef.current;
+    if (!root) return;
+
+    const context = gsap.context(() => {
+      const intro = gsap.timeline({ defaults: { ease: "power3.out" } });
+
+      intro
+        .fromTo(".noor-intro-loader__topline",
+          { y: -18, autoAlpha: 0 },
+          { y: 0, autoAlpha: 1, duration: 0.65 }
+        )
+        .fromTo(".noor-intro-loader__logo-wrap",
+          { clipPath: "inset(0 0 100% 0)", scale: 0.96, autoAlpha: 0 },
+          { clipPath: "inset(0 0 0% 0)", scale: 1, autoAlpha: 1, duration: 1.05, ease: "power4.inOut" },
+          "-=0.12"
+        )
+        .fromTo(".noor-intro-loader__statement span",
+          { y: 34, autoAlpha: 0, rotateX: -18 },
+          { y: 0, autoAlpha: 1, rotateX: 0, duration: 0.72, stagger: 0.13, ease: "back.out(1.35)" },
+          "-=0.28"
+        )
+        .fromTo(".noor-intro-loader__descriptor",
+          { y: 14, autoAlpha: 0 },
+          { y: 0, autoAlpha: 1, duration: 0.6 },
+          "-=0.34"
+        )
+        .fromTo(".noor-intro-loader__bottom",
+          { y: 18, autoAlpha: 0 },
+          { y: 0, autoAlpha: 1, duration: 0.65 },
+          "-=0.2"
+        )
+        .fromTo(".noor-intro-loader__accent",
+          { scaleX: 0 },
+          { scaleX: 1, duration: 0.9, ease: "power2.inOut" },
+          0
+        );
+    }, root);
+
+    return () => context.revert();
+  }, []);
 
   useEffect(() => {
-    if (!isReady) return;
+    const root = rootRef.current;
+    if (!isReady || !root) return;
 
-    setLeaving(true);
-    const removeTimer = window.setTimeout(() => setVisible(false), 720);
+    const exit = gsap.timeline({
+      defaults: { ease: "power3.inOut" },
+      onComplete: () => setVisible(false),
+    });
 
-    return () => window.clearTimeout(removeTimer);
+    exit
+      .to(".noor-intro-loader__identity", { y: -24, scale: 0.985, autoAlpha: 0, duration: 0.42 })
+      .to(".noor-intro-loader__topline, .noor-intro-loader__bottom", { autoAlpha: 0, duration: 0.24 }, "<")
+      .to(root, { autoAlpha: 0, duration: 0.55 }, "-=0.08");
+
+    return () => exit.kill();
   }, [isReady]);
 
   if (!visible) return null;
@@ -85,15 +125,16 @@ export function IntroLoader() {
 
   return (
     <div
+      ref={rootRef}
       aria-label="Loading NOOR Technologies"
       aria-live="polite"
       role="status"
-      className={`noor-intro-loader ${leaving ? "noor-intro-loader--leaving" : ""}`}
+      className="noor-intro-loader"
     >
       <div className="noor-intro-loader__frame">
         <header className="noor-intro-loader__topline">
-          <span className="noor-intro-loader__eyebrow">Independent digital studio</span>
-          <span className="noor-intro-loader__place">Rewa <i /> India</span>
+          <span className="noor-intro-loader__eyebrow">Independent Digital Studio</span>
+          <span className="noor-intro-loader__place">REWA <i /> INDIA</span>
         </header>
 
         <main className="noor-intro-loader__main">
@@ -116,14 +157,14 @@ export function IntroLoader() {
               <span>Develop.</span>
               <span>Deliver.</span>
             </div>
-            <span className="noor-intro-loader__descriptor">Thoughtful digital experiences, built with purpose.</span>
+            <span className="noor-intro-loader__descriptor">We turn bold ideas into meaningful digital experiences.</span>
           </div>
         </main>
 
         <footer className="noor-intro-loader__bottom">
           <div className="noor-intro-loader__progress-copy">
             <span>{status}</span>
-            <span className="noor-intro-loader__progress-number">{String(progress).padStart(2, "0")}</span>
+            <span className="noor-intro-loader__progress-number">{String(progress).padStart(2, "0")}%</span>
           </div>
           <div
             className="noor-intro-loader__progress-track"
@@ -137,7 +178,7 @@ export function IntroLoader() {
           </div>
           <div className="noor-intro-loader__progress-labels" aria-hidden="true">
             <span className={readiness.logo ? "is-complete" : ""}>Brand</span>
-            <span className={readiness.fonts ? "is-complete" : ""}>Type</span>
+            <span className={readiness.fonts ? "is-complete" : ""}>Typography</span>
             <span className={readiness.page ? "is-complete" : ""}>Experience</span>
           </div>
         </footer>
