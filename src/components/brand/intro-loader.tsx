@@ -23,6 +23,7 @@ const initialReadiness: Readiness = {
 export function IntroLoader() {
   const [readiness, setReadiness] = useState<Readiness>(initialReadiness);
   const [visible, setVisible] = useState(true);
+  const [introFinished, setIntroFinished] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
   const isReady =
     readiness.fallback ||
@@ -57,7 +58,17 @@ export function IntroLoader() {
     if (!root) return;
 
     const context = gsap.context(() => {
-      const intro = gsap.timeline({ defaults: { ease: "power3.out" } });
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (reduceMotion) {
+        gsap.set(".noor-intro-loader__accent", { scaleX: 1 });
+        setIntroFinished(true);
+        return;
+      }
+
+      const intro = gsap.timeline({
+        defaults: { ease: "power3.out" },
+        onComplete: () => setIntroFinished(true),
+      });
 
       intro
         .fromTo(".noor-intro-loader__topline",
@@ -96,7 +107,7 @@ export function IntroLoader() {
 
   useEffect(() => {
     const root = rootRef.current;
-    if (!isReady || !root) return;
+    if (!isReady || !introFinished || !root) return;
 
     const exit = gsap.timeline({
       defaults: { ease: "power3.inOut" },
@@ -109,7 +120,7 @@ export function IntroLoader() {
       .to(root, { autoAlpha: 0, duration: 0.55 }, "-=0.08");
 
     return () => exit.kill();
-  }, [isReady]);
+  }, [isReady, introFinished]);
 
   if (!visible) return null;
 
