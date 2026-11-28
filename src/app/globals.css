@@ -1982,3 +1982,105 @@ body {
 @media(prefers-reduced-motion:reduce) {
   .noor-footer19__support-item,.noor-footer19__groups summary span,.noor-footer19__groups details>a { transition:none; }
 }
+
+/* NOOR — unified 70/15/15 warm-white, teal and coral section system */
+:root {
+  --noor-paper: #faf9f5;
+  --noor-teal-wash: rgba(0, 183, 165, .13);
+  --noor-coral-wash: rgba(255, 112, 67, .13);
+}
+body,
+.noor-home {
+  background: #faf9f5;
+}
+.noor-home > .noor-integrations,
+.noor-home > .about20,
+.noor-home > .team38,
+.noor-home > .home-work,
+.noor-home > .brand-statement,
+.noor-home > .home-contact {
+  background-color: #faf9f5;
+  background-image:
+    radial-gradient(ellipse at 8% 18%, var(--noor-teal-wash) 0, rgba(0,183,165,0) 34%),
+    radial-gradient(ellipse at 92% 82%, var(--noor-coral-wash) 0, rgba(255,112,67,0) 35%),
+    linear-gradient(135deg, #fffefa 0%, #f8f8f3 48%, #fffdfa 100%);
+  background-repeat: no-repeat;
+}
+.noor-home > .noor-integrations {
+  background-image:
+    radial-gradient(ellipse at 88% 12%, rgba(255,112,67,.13), transparent 34%),
+    radial-gradient(ellipse at 8% 88%, rgba(0,183,165,.13), transparent 36%),
+    linear-gradient(120deg,#fffefa 0%,#f8f8f3 52%,#fffdfa 100%);
+}
+.noor-home > .about20 {
+  background-image:
+    radial-gradient(ellipse at 4% 58%, rgba(0,183,165,.15), transparent 36%),
+    radial-gradient(ellipse at 96% 16%, rgba(255,112,67,.12), transparent 33%),
+    linear-gradient(115deg,#fffefa 0%,#f8f8f3 58%,#fffdfa 100%);
+}
+.noor-home > .team38 {
+  background-image:
+    radial-gradient(ellipse at 92% 18%, rgba(0,183,165,.14), transparent 34%),
+    radial-gradient(ellipse at 8% 86%, rgba(255,112,67,.14), transparent 36%),
+    linear-gradient(135deg,#fffefa 0%,#f8f8f3 52%,#fffdfa 100%);
+}
+.noor-home > .home-work {
+  background-image:
+    radial-gradient(ellipse at 10% 12%, rgba(255,112,67,.14), transparent 34%),
+    radial-gradient(ellipse at 94% 88%, rgba(0,183,165,.14), transparent 36%),
+    linear-gradient(125deg,#fffefa 0%,#f8f8f3 50%,#fffdfa 100%);
+}
+.noor-home > .brand-statement {
+  background-image:
+    radial-gradient(ellipse at 5% 50%, rgba(0,183,165,.16), transparent 35%),
+    radial-gradient(ellipse at 95% 50%, rgba(255,112,67,.15), transparent 36%),
+    linear-gradient(120deg,#fffefa 0%,#f7f8f2 52%,#fffdfa 100%);
+}
+.noor-home > .home-contact {
+  background-image:
+    radial-gradient(ellipse at 88% 12%, rgba(255,112,67,.15), transparent 34%),
+    radial-gradient(ellipse at 10% 90%, rgba(0,183,165,.15), transparent 36%),
+    linear-gradient(135deg,#fffefa 0%,#f8f8f3 52%,#fffdfa 100%);
+}
+.noor-home > .noor-footer19 {
+  background-color: #faf9f5;
+  background-image:
+    radial-gradient(ellipse at 8% 10%, rgba(0,183,165,.16), transparent 35%),
+    radial-gradient(ellipse at 94% 82%, rgba(255,112,67,.16), transparent 37%),
+    linear-gradient(130deg,#fffefa 0%,#f7f8f2 52%,#fffdfa 100%);
+  color: #101820;
+}
+.noor-footer19__support { border-color: rgba(16,24,32,.12); }
+.noor-footer19__eyebrow { color: #71807c; }
+.noor-footer19__support-intro h2,
+.noor-footer19__support-item,
+.noor-footer19__groups summary { color: #101820; }
+.noor-footer19__support-intro h2 em { color: #078f83; }
+.noor-footer19__support-item { border-color: rgba(16,24,32,.12); background: rgba(255,255,255,.62); }
+.noor-footer19__support-item:hover { border-color: rgba(0,145,132,.32); background: rgba(255,255,255,.88); }
+.noor-footer19__support-item small,
+.noor-footer19__nav-brand p,
+.noor-footer19__groups details>a { color: #687672; }
+.noor-footer19__support-item strong { color: #17232a; }
+.noor-footer19__support-icon { background: rgba(0,183,165,.12); color: #087f75; }
+.noor-footer19__arrow,
+.noor-footer19__groups summary span { color: #078f83; }
+.noor-footer19__groups summary { border-color: rgba(16,24,32,.13); }
+.noor-footer19__brand-panel {
+  border: 1px solid rgba(16,24,32,.07);
+  background: linear-gradient(120deg,rgba(255,255,255,.92),rgba(232,248,246,.78) 58%,rgba(255,240,234,.78));
+  box-shadow: 0 18px 55px rgba(16,24,32,.045), inset 0 1px 0 rgba(255,255,255,.9);
+}
+.noor-footer19__brand-panel-copy p { color: #15252a; }
+.noor-footer19__legal { color: #71807c; }
+@media (max-width: 640px) {
+  .noor-home > .noor-integrations,
+  .noor-home > .about20,
+  .noor-home > .team38,
+  .noor-home > .home-work,
+  .noor-home > .brand-statement,
+  .noor-home > .home-contact,
+  .noor-home > .noor-footer19 {
+    background-attachment: scroll;
+  }
+}
