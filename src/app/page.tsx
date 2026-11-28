@@ -60,13 +60,6 @@ export default function Home() {
             target="_blank"
             rel="noopener noreferrer"
           >
-            <Image
-              className="h-[14px] w-4"
-              src="/next.svg"
-              alt="Next.js logomark"
-              width={16}
-              height={14}
-            />
             Documentation
           </a>
         </div>
