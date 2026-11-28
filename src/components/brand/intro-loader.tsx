@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useState } from "react";
+import { useEffect, useState, type Dispatch, type SetStateAction } from "react";
 
 type Readiness = {
   logo: boolean;
@@ -147,6 +147,6 @@ export function IntroLoader() {
   );
 }
 
-function markImageReady(setReadiness: React.Dispatch<React.SetStateAction<Readiness>>) {
+function markImageReady(setReadiness: Dispatch<SetStateAction<Readiness>>) {
   setReadiness((current) => ({ ...current, logo: true }));
 }
