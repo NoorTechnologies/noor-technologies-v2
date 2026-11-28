@@ -119,7 +119,9 @@ export function IntroLoader() {
       .to(".noor-intro-loader__topline, .noor-intro-loader__bottom", { autoAlpha: 0, duration: 0.24 }, "<")
       .to(root, { autoAlpha: 0, duration: 0.55 }, "-=0.08");
 
-    return () => exit.kill();
+    return () => {
+      exit.kill();
+    };
   }, [isReady, introFinished]);
 
   if (!visible) return null;
