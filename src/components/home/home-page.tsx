@@ -98,7 +98,8 @@ function CapabilitiesSection(){
  <div className="noor-capabilities__tiles" aria-label="Explore capabilities">{capabilities.map(x=><button key={x.id} type="button" aria-pressed={selected===x.id} onClick={()=>setSelected(x.id)} className={`noor-capabilities__tile ${selected===x.id?"is-active":""}`}><small>{x.n}</small><b>{x.symbol}</b><strong>{x.title}</strong><span>{x.desc}</span><i>↗</i></button>)}</div></div>
  <div className="noor-capabilities__foot"><span>DESIGN WITH CLARITY. BUILD WITH INTENTION.</span><a href="#contact">Have something in mind? <b>Let&apos;s talk ↗</b></a></div></div></section>;
 }
-\nfunction AboutSection() {
+
+function AboutSection() {
   const sectionRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
