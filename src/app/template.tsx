@@ -19,13 +19,14 @@ export default function Template({ children }: { children: ReactNode }) {
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduceMotion) {
       gsap.set(curtain, { autoAlpha: 0 });
+      gsap.set(accent, { autoAlpha: 0 });
       gsap.set(content, { clearProps: "all" });
       return;
     }
 
     const context = gsap.context(() => {
-      gsap.set(curtain, { scaleY: 1, transformOrigin: "top" });
-      gsap.set(accent, { scaleX: 0, transformOrigin: "left" });
+      gsap.set(curtain, { autoAlpha: 1, scaleY: 1, transformOrigin: "top" });
+      gsap.set(accent, { autoAlpha: 1, scaleX: 0, transformOrigin: "left" });
       gsap.set(content, { autoAlpha: 0, y: 26 });
 
       const timeline = gsap.timeline({
