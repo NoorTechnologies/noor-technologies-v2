@@ -96,7 +96,7 @@ function AboutSection() {
         y: 35, opacity: 0, duration: 1, ease: "power3.out",
         scrollTrigger: { trigger: ".about20", start: "top 72%", once: true },
       });
-      gsap.from(".about20__signature", {
+      gsap.from(".about20__signature-image", {
         y: 12, opacity: 0, duration: .7, delay: .25, ease: "power2.out",
         scrollTrigger: { trigger: ".about20", start: "top 72%", once: true },
       });
@@ -125,11 +125,17 @@ function AboutSection() {
           </div>
         </div>
         <div className="about20__portrait" aria-label="Founder portrait area">
-          <div className="about20__portrait-placeholder">
-            <span>NOOR</span>
-            <small>FOUNDER PORTRAIT</small>
+          <div className="about20__brand-mark">
+            <img
+              src="/logo.png"
+              alt="NOOR Technologies original logo"
+              width={916}
+              height={916}
+              loading="lazy"
+              decoding="async"
+            />
           </div>
-          <span className="about20__portrait-caption">THE PERSON BEHIND THE WORK / REWA, INDIA</span>
+          <span className="about20__portrait-caption">NOOR TECHNOLOGIES / REWA, INDIA</span>
         </div>
       </div>
     </section>
