@@ -27,41 +27,34 @@ body {
   font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
 }
 
-/* NOOR — editorial studio intro */
+/* NOOR — cinematic GSAP intro */
 .noor-intro-loader {
   position: fixed;
   inset: 0;
   z-index: 9999;
   overflow: hidden;
-  background: var(--noor-paper);
+  background:
+    radial-gradient(ellipse at 50% 43%, rgba(0, 183, 165, 0.075), transparent 38%),
+    var(--noor-paper);
   color: #101820;
   opacity: 1;
   visibility: visible;
-  transition:
-    opacity 720ms cubic-bezier(0.76, 0, 0.24, 1),
-    visibility 720ms;
-}
-
-.noor-intro-loader--leaving {
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
 }
 
 .noor-intro-loader__frame {
   display: grid;
-  width: min(100% - 64px, 1320px);
+  width: min(100% - 72px, 1380px);
   min-height: 100svh;
   margin-inline: auto;
   grid-template-rows: auto 1fr auto;
-  padding-block: clamp(24px, 4.5vh, 48px) clamp(28px, 5vh, 52px);
+  padding-block: clamp(26px, 4.5vh, 52px) clamp(30px, 5vh, 56px);
 }
 
-.noor-intro-loader__topline,
-.noor-intro-loader__bottom {
+.noor-intro-loader__topline {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 16px;
 }
 
 .noor-intro-loader__eyebrow,
@@ -69,53 +62,53 @@ body {
 .noor-intro-loader__progress-copy,
 .noor-intro-loader__progress-labels {
   font-family: var(--font-geist-sans), Arial, sans-serif;
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: 0.16em;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.13em;
   line-height: 1.4;
   text-transform: uppercase;
 }
 
-.noor-intro-loader__eyebrow {
-  color: rgba(16, 24, 32, 0.58);
-}
+.noor-intro-loader__eyebrow { color: rgba(16, 24, 32, 0.76); }
 
 .noor-intro-loader__place {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  color: rgba(16, 24, 32, 0.52);
+  color: #101820;
+  font-size: 13px;
+  letter-spacing: 0.18em;
 }
 
 .noor-intro-loader__place i {
-  width: 5px;
-  height: 5px;
+  width: 7px;
+  height: 7px;
   border-radius: 50%;
   background: var(--noor-teal);
+  box-shadow: 0 0 0 4px rgba(0, 183, 165, 0.12);
 }
 
 .noor-intro-loader__main {
   display: grid;
   place-items: center;
-  padding-block: 52px;
+  padding-block: 38px;
 }
 
 .noor-intro-loader__identity {
   display: flex;
-  width: min(100%, 680px);
+  width: min(100%, 900px);
   flex-direction: column;
   align-items: center;
   text-align: center;
-  animation: noor-identity-in 900ms cubic-bezier(0.2, 0.72, 0.22, 1) both;
+  perspective: 900px;
 }
 
 .noor-intro-loader__logo-wrap {
-  width: clamp(250px, 34vw, 430px);
+  width: clamp(270px, 35vw, 460px);
   max-width: 100%;
   overflow: hidden;
   background: transparent;
-  box-shadow: none;
-  animation: noor-logo-reveal 1100ms cubic-bezier(0.76, 0, 0.24, 1) both;
+  transform-origin: center;
 }
 
 .noor-intro-loader__logo {
@@ -131,76 +124,63 @@ body {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 0.28em;
-  margin-top: clamp(28px, 4vh, 42px);
+  gap: 0.22em;
+  margin-top: clamp(32px, 5vh, 54px);
   color: #101820;
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: clamp(38px, 5.2vw, 64px);
-  font-weight: 400;
-  letter-spacing: -0.055em;
-  line-height: 1.08;
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+  font-size: clamp(48px, 6.6vw, 88px);
+  font-weight: 800;
+  letter-spacing: -0.075em;
+  line-height: 0.98;
 }
 
-.noor-intro-loader__statement span {
-  display: inline-block;
-  opacity: 0;
-  transform: translateY(16px);
-  animation: noor-word-in 680ms cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
-}
-
-.noor-intro-loader__statement span:nth-child(1) {
-  animation-delay: 360ms;
-}
-
-.noor-intro-loader__statement span:nth-child(2) {
-  animation-delay: 470ms;
-}
-
-.noor-intro-loader__statement span:nth-child(3) {
-  animation-delay: 580ms;
-  color: #087f75;
-}
+.noor-intro-loader__statement span { display: inline-block; }
+.noor-intro-loader__statement span:nth-child(3) { color: #078b7e; }
 
 .noor-intro-loader__descriptor {
-  margin-top: 15px;
-  color: rgba(16, 24, 32, 0.53);
+  max-width: 620px;
+  margin-top: 22px;
+  color: rgba(16, 24, 32, 0.72);
   font-family: var(--font-geist-sans), Arial, sans-serif;
-  font-size: 14px;
-  font-weight: 400;
-  letter-spacing: 0.025em;
-  animation: noor-caption-in 700ms ease-out 720ms both;
+  font-size: clamp(14px, 1.25vw, 17px);
+  font-weight: 650;
+  letter-spacing: -0.015em;
+  line-height: 1.55;
 }
 
 .noor-intro-loader__bottom {
   display: grid;
-  width: min(100%, 420px);
+  width: min(100%, 460px);
   justify-self: center;
-  gap: 11px;
+  gap: 13px;
 }
 
 .noor-intro-loader__progress-copy {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  color: rgba(16, 24, 32, 0.62);
-  font-size: 9px;
-  letter-spacing: 0.13em;
+  color: rgba(16, 24, 32, 0.78);
+  font-size: 11px;
+  letter-spacing: 0.1em;
 }
 
 .noor-intro-loader__progress-number {
   color: #087f75;
   font-variant-numeric: tabular-nums;
+  font-weight: 900;
 }
 
 .noor-intro-loader__progress-track {
-  height: 2px;
+  height: 3px;
   overflow: hidden;
+  border-radius: 999px;
   background: rgba(16, 24, 32, 0.12);
 }
 
 .noor-intro-loader__progress-track span {
   display: block;
   height: 100%;
+  border-radius: inherit;
   background: linear-gradient(90deg, var(--noor-teal), var(--noor-coral));
   transition: width 420ms cubic-bezier(0.2, 0.7, 0.2, 1);
 }
@@ -208,126 +188,76 @@ body {
 .noor-intro-loader__progress-labels {
   display: flex;
   justify-content: space-between;
-  color: rgba(16, 24, 32, 0.35);
-  font-size: 8px;
-  letter-spacing: 0.14em;
+  color: rgba(16, 24, 32, 0.48);
+  font-size: 10px;
+  font-weight: 750;
+  letter-spacing: 0.1em;
 }
 
-.noor-intro-loader__progress-labels .is-complete {
-  color: rgba(16, 24, 32, 0.76);
-}
+.noor-intro-loader__progress-labels .is-complete { color: #101820; }
 
 .noor-intro-loader__accent {
   position: absolute;
   top: 0;
   left: 0;
   width: 100%;
-  height: 3px;
-  background: linear-gradient(90deg, var(--noor-teal) 0 52%, var(--noor-coral) 52% 100%);
+  height: 4px;
+  background: linear-gradient(90deg, var(--noor-teal) 0 56%, var(--noor-coral) 56% 100%);
   transform: scaleX(0);
   transform-origin: left;
-  animation: noor-accent-in 900ms ease-out 120ms forwards;
-}
-
-@keyframes noor-identity-in {
-  from {
-    opacity: 0;
-    transform: translateY(14px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes noor-logo-reveal {
-  from {
-    clip-path: inset(0 0 100% 0);
-  }
-  to {
-    clip-path: inset(0 0 0 0);
-  }
-}
-
-@keyframes noor-word-in {
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes noor-caption-in {
-  from {
-    opacity: 0;
-    transform: translateY(6px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes noor-accent-in {
-  to {
-    transform: scaleX(1);
-  }
 }
 
 @media (max-width: 640px) {
   .noor-intro-loader__frame {
-    width: min(100% - 40px, 560px);
-    padding-block: 24px 30px;
+    width: calc(100% - 40px);
+    padding-block: max(22px, env(safe-area-inset-top)) max(26px, env(safe-area-inset-bottom));
   }
 
-  .noor-intro-loader__eyebrow,
-  .noor-intro-loader__place {
-    font-size: 9px;
-    letter-spacing: 0.1em;
-  }
-
-  .noor-intro-loader__main {
-    padding-block: 24px;
-  }
-
-  .noor-intro-loader__logo-wrap {
-    width: min(88vw, 390px);
-  }
+  .noor-intro-loader__eyebrow { font-size: 10px; letter-spacing: 0.075em; }
+  .noor-intro-loader__place { gap: 7px; font-size: 11px; letter-spacing: 0.13em; }
+  .noor-intro-loader__main { padding-block: 22px; }
+  .noor-intro-loader__logo-wrap { width: min(86vw, 390px); }
 
   .noor-intro-loader__statement {
-    gap: 0.22em;
-    margin-top: 28px;
-    font-size: clamp(34px, 9.2vw, 44px);
+    max-width: 540px;
+    gap: 0.18em;
+    margin-top: clamp(28px, 5vh, 42px);
+    font-size: clamp(35px, 9.3vw, 54px);
+    letter-spacing: -0.07em;
+    line-height: 1.02;
   }
 
   .noor-intro-loader__descriptor {
-    max-width: 310px;
-    font-size: 13px;
-    line-height: 1.6;
+    max-width: 320px;
+    margin-top: 17px;
+    font-size: 14px;
+    font-weight: 650;
+    line-height: 1.55;
   }
 
-  .noor-intro-loader__bottom {
-    gap: 10px;
-  }
+  .noor-intro-loader__bottom { width: min(100%, 420px); gap: 11px; }
+  .noor-intro-loader__progress-copy { font-size: 10px; }
+  .noor-intro-loader__progress-labels { font-size: 9px; }
 }
 
-@media (max-width: 360px) {
-  .noor-intro-loader__frame {
-    width: calc(100% - 32px);
-  }
+@media (max-width: 380px) {
+  .noor-intro-loader__frame { width: calc(100% - 32px); }
+  .noor-intro-loader__eyebrow { font-size: 9px; }
+  .noor-intro-loader__place { font-size: 10px; }
+  .noor-intro-loader__statement { font-size: clamp(32px, 8.8vw, 38px); }
+}
 
-  .noor-intro-loader__eyebrow,
-  .noor-intro-loader__place {
-    font-size: 8px;
-  }
+@media (max-height: 700px) and (max-width: 640px) {
+  .noor-intro-loader__frame { padding-block: 18px 20px; }
+  .noor-intro-loader__main { padding-block: 12px; }
+  .noor-intro-loader__logo-wrap { width: min(68vw, 280px); }
+  .noor-intro-loader__statement { margin-top: 20px; font-size: clamp(30px, 7vw, 38px); }
+  .noor-intro-loader__descriptor { margin-top: 10px; font-size: 12px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .noor-intro-loader,
-  .noor-intro-loader *,
-  .noor-intro-loader *::before,
-  .noor-intro-loader *::after {
-    animation-duration: 1ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 1ms !important;
+  .noor-intro-loader * {
+    scroll-behavior: auto !important;
   }
 }
