@@ -1448,50 +1448,22 @@ body {
   align-self:center;
   min-width:0;
 }
-.about20__portrait-placeholder {
-  position:relative;
+.about20__brand-mark {
   display:flex;
   min-height:clamp(300px,30vw,420px);
-  flex-direction:column;
   align-items:center;
   justify-content:center;
   overflow:hidden;
-  background:
-    radial-gradient(ellipse at 52% 35%,rgba(0,183,165,.14),transparent 37%),
-    linear-gradient(145deg,#f4f7f6,#e9efed);
-  color:#14252a;
+  padding:clamp(28px,4vw,54px);
+  border:1px solid #edf0ef;
+  background:#fff;
 }
-.about20__portrait-placeholder::before {
-  position:absolute;
-  width:58%;
-  aspect-ratio:1;
-  border:1px solid rgba(8,127,117,.16);
-  border-radius:50%;
-  content:"";
-}
-.about20__portrait-placeholder::after {
-  position:absolute;
-  width:42%;
-  aspect-ratio:1;
-  border:1px solid rgba(8,127,117,.12);
-  border-radius:50%;
-  content:"";
-}
-.about20__portrait-placeholder>span {
-  position:relative;
-  z-index:1;
-  font-size:clamp(38px,5vw,62px);
-  font-weight:780;
-  letter-spacing:-.1em;
-}
-.about20__portrait-placeholder small {
-  position:relative;
-  z-index:1;
-  margin-top:9px;
-  color:#71807f;
-  font-size:8px;
-  font-weight:750;
-  letter-spacing:.2em;
+.about20__brand-mark img {
+  display:block;
+  width:100%;
+  max-width:300px;
+  height:auto;
+  object-fit:contain;
 }
 .about20__portrait-caption {
   display:block;
@@ -1516,12 +1488,12 @@ body {
   .about20__statement { max-width:680px; margin-bottom:25px; font-size:clamp(20px,4.5vw,25px); }
   .about20__signature-wrap { margin-top:42px; }
   .about20__portrait { width:min(100%,420px); justify-self:end; }
-  .about20__portrait-placeholder { min-height:390px; }
+  .about20__brand-mark { min-height:340px; }
 }
 @media(max-width:420px) {
   .noor-integrations__heading { width:calc(100% - 40px); }
   .about20 { padding-inline:20px; }
-  .about20__portrait-placeholder { min-height:330px; }
+  .about20__brand-mark { min-height:300px; }
 }
 @media(prefers-reduced-motion:reduce) {
   .noor-integrations__track { animation:none; }
