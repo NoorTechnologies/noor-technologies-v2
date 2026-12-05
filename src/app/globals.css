@@ -2132,3 +2132,132 @@ body,
 @media(max-width:800px){.noor-capabilities__layout{grid-template-columns:1fr}.noor-capabilities__feature{min-height:0}.noor-capabilities__art{min-height:245px}}
 @media(max-width:560px){.noor-capabilities{padding:66px 18px 36px}.noor-capabilities__intro{align-items:flex-start;flex-direction:column;gap:18px;margin-bottom:28px}.noor-capabilities__intro h2{font-size:57px}.noor-capabilities__intro>p{font-size:12px}.noor-capabilities__feature{padding:14px}.noor-capabilities__art{min-height:210px}.noor-capabilities__tiles{gap:8px}.noor-capabilities__tile{min-height:145px;padding:12px}.noor-capabilities__tile:first-child{min-height:150px}.noor-capabilities__tile>strong{font-size:14px}.noor-capabilities__tile>span{font-size:9px}.noor-capabilities__foot{flex-direction:column;gap:10px;line-height:1.5}}
 @media(prefers-reduced-motion:reduce){.noor-capabilities__art>b,.noor-capabilities__tile,.noor-capabilities__tile>b{transition:none}}
+
+
+/* Mobile-first layout correction — preserve desktop composition. */
+@media (max-width: 760px) {
+  html, body { max-width: 100%; overflow-x: clip; }
+  .noor-home { width: 100%; overflow: clip; }
+
+  .cinematic-hero {
+    min-height: 100svh;
+    min-height: max(680px, 100svh);
+    padding: 112px 22px 86px;
+  }
+  .cinematic-hero__content { width: 100%; }
+  .cinematic-hero__eyebrow {
+    max-width: 290px;
+    font-size: 9px;
+    letter-spacing: .12em;
+    line-height: 1.6;
+  }
+  .cinematic-hero__wordmark {
+    font-size: clamp(76px, 22vw, 142px);
+    letter-spacing: -.09em;
+    line-height: .88;
+  }
+  .cinematic-hero__tagline {
+    margin-top: 16px;
+    font-size: clamp(10px, 2.8vw, 13px);
+    letter-spacing: .15em;
+  }
+  .cinematic-hero__scroll { bottom: 82px; }
+  .cinematic-hero__location {
+    right: 18px;
+    bottom: 22px;
+    left: 18px;
+    justify-content: center;
+    gap: 7px;
+    font-size: 8px;
+    letter-spacing: .08em;
+    text-align: center;
+  }
+
+  .noor-integrations { min-height: 0; padding: 68px 20px 54px; }
+  .noor-integrations__inner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+  .noor-integrations__copy h2 { font-size: clamp(30px, 8vw, 42px); }
+  .noor-integrations__marquee { width: calc(100% + 40px); margin-inline: -20px; overflow: hidden; }
+
+  .home-work { width: calc(100% - 36px); padding: 58px 0 68px; }
+  .section-heading { align-items: flex-end; gap: 14px; }
+  .section-heading h2 { font-size: clamp(26px, 7vw, 34px); }
+  .eyebrow--line::after { width: 48px; }
+  .view-all { flex: 0 0 auto; gap: 6px; font-size: 10px; }
+  .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px; }
+  .project-preview { height: clamp(126px, 38vw, 190px); }
+  .project-preview__window { width: 84%; height: 84%; border-width: 3px; border-bottom-width: 5px; }
+  .project-card__meta { gap: 8px; padding: 12px 10px; }
+  .project-card__meta h3 { font-size: 13px; }
+  .project-card__meta p { font-size: 10px; }
+
+  .noor-capabilities { padding: 68px 18px 40px; }
+  .noor-capabilities__intro { margin-bottom: 28px; }
+  .noor-capabilities__intro h2 { font-size: clamp(42px, 12vw, 58px); }
+  .noor-capabilities__intro > p { max-width: 100%; }
+  .noor-capabilities__layout { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .noor-capabilities__feature { min-height: 0; }
+  .noor-capabilities__art { min-height: 190px; }
+  .noor-capabilities__tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .noor-capabilities__tile,
+  .noor-capabilities__tile:first-child { grid-column: auto; min-height: 138px; }
+  .noor-capabilities__tile:first-child { grid-column: 1 / -1; }
+  .noor-capabilities__foot { flex-direction: column; gap: 12px; line-height: 1.5; }
+
+  .about20 { padding: 68px 20px; }
+  .about20__inner { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .about20__copy { grid-column: auto; }
+  .about20__byline { margin-bottom: 28px; font-size: 14px; }
+  .about20__statement { margin-bottom: 22px; font-size: clamp(18px, 5vw, 23px); line-height: 1.4; }
+  .about20__signature-wrap { margin-top: 34px; }
+  .about20__portrait { width: 100%; max-width: 420px; margin-inline: auto; }
+
+  .team38 { padding: 68px 18px; }
+  .team38__intro { margin-bottom: 30px; }
+  .team38__intro h2 { font-size: clamp(36px, 10vw, 52px); }
+  .team38__grid { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .team38__card { min-width: 0; }
+
+  .brand-statement { padding: 70px 20px; }
+  .brand-statement__inner { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .brand-statement h2 { font-size: clamp(48px, 13vw, 72px); }
+  .brand-statement__copy { max-width: 100%; }
+
+  .home-contact { padding: 76px 20px; }
+  .home-contact h2 { font-size: clamp(46px, 13vw, 68px); }
+
+  .noor-footer19 { padding: 38px 18px 18px; }
+  .noor-footer19__support { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .noor-footer19__support-intro { grid-column: auto; }
+  .noor-footer19__nav { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .noor-footer19__groups { grid-template-columns: minmax(0, 1fr); }
+  .noor-footer19__brand-panel { grid-template-columns: minmax(0, 1fr); }
+  .noor-footer19__signature { justify-self: start; max-width: 100%; }
+  .noor-footer19__legal { flex-direction: column; gap: 8px; line-height: 1.5; }
+}
+
+@media (max-width: 420px) {
+  .cinematic-hero { padding-inline: 16px; }
+  .cinematic-hero__wordmark { font-size: clamp(68px, 21vw, 92px); }
+  .cinematic-hero__location { font-size: 7px; }
+  .home-work { width: calc(100% - 28px); }
+  .section-heading { align-items: flex-start; flex-direction: column; }
+  .project-grid { gap: 9px; }
+  .project-preview { height: 124px; }
+  .project-card__meta { align-items: flex-start; }
+  .project-card__meta h3 { font-size: 12px; }
+  .project-card__meta p { font-size: 9px; }
+  .noor-capabilities__tile { padding: 11px; }
+  .noor-capabilities__tile > strong { font-size: 13px; }
+  .noor-capabilities__tile > span { font-size: 9px; }
+}
+
+/* Tablet: keep the desktop hierarchy without squeezing four project cards. */
+@media (min-width: 761px) and (max-width: 1024px) {
+  .home-work { width: calc(100% - 48px); }
+  .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .about20 { padding-inline: 32px; }
+  .noor-capabilities__layout { grid-template-columns: minmax(0, 1fr); }
+}
